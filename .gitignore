@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.data/
+.env
+.env*.local
+.vercel/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+
+# The business plan stays private. Remove this line to publish it.
+*.pdf
