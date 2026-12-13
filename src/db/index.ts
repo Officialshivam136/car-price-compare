@@ -29,7 +29,9 @@ async function connect(): Promise<Db> {
   const url = process.env.DATABASE_URL;
   if (url) {
     // prepare: false keeps this compatible with pooled connections (Neon, Supabase).
-    return drizzlePostgres(postgres(url, { prepare: false }), { schema });
+    // Hosted databases must be reached over TLS; a local one usually has none.
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url);
+    return drizzlePostgres(postgres(url, { prepare: false, max: 5, ssl: local ? false : "require" }), { schema });
   }
   if (process.env.VERCEL) throw new Error("DATABASE_URL must be set on Vercel.");
   return createLocalDb(process.env.PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite"));
