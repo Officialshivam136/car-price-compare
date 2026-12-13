@@ -3,9 +3,24 @@
 Buyers request on-road car quotes; dealers fill in one standard itemised form; buyers compare
 by all-in total. The plan is in `Car Quote Compare phase-by-phase build.pdf`.
 
-**Current state:** the software for Phases 1 to 3 is built and tested locally. **No phase gate has
-been passed**, nothing is deployed and no real email has been sent. See
-[docs/launch-checklist.md](docs/launch-checklist.md).
+## Live demo
+
+- **App:** https://car-price-compare.vercel.app
+- **GitHub Pages link:** https://officialshivam136.github.io/car-price-compare/ (forwards to the app;
+  Pages cannot run the app itself)
+
+It is a public demo with **fake dealers and made-up prices**. Do not enter real personal details.
+No email is sent: after submitting a request, confirm it on the **Test links** page.
+
+**Current state:** the software for Phases 1 to 3 is built. **No phase gate has been passed** and
+no real email has been sent. See [docs/launch-checklist.md](docs/launch-checklist.md).
+
+## Deployment
+
+Vercel builds `main` on every push (functions in Mumbai, see `vercel.json`); the database is
+Supabase Postgres with row-level security on and no policies, so only the app's own connection can
+read it. `ENABLE_TEST_LINKS=true` keeps demo mode on: remove it, and the fake dealers, before real
+buyers use the site.
 
 ## Run locally
 
